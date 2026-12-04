@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#f4f2ee">
+<title>خريطة عربياتي</title>
+<link rel="stylesheet" href="vendor/leaflet.css?v=1">
+<link rel="stylesheet" href="map.css?v=5">
+</head>
+<body>
+<div id="boot" style="font:20px sans-serif;text-align:center;padding:24px;direction:rtl">الخريطة بتحمّل... لو الكلمة دي فضلت، افتح الرابط في كروم.</div>
+<script>var failed=false;window.addEventListener('load',function(){var b=document.getElementById('boot');if(b&&!failed)b.parentNode.removeChild(b);});window.addEventListener('error',function(){failed=true;});window.addEventListener('error',function(e){var b=document.getElementById('boot');if(b)b.textContent='في مشكلة في الصفحة: '+(e.message||'')+' - افتح الرابط في كروم.';});</script>
+<main class="page">
+    <header class="head">
+        <h1>خريطة عربياتي</h1>
+        <p class="meta" id="updated"></p>
+        <p class="lag" id="lag"></p>
+        <a class="back" href="./">← رجوع لقايمة عربياتي</a>
+    </header>
+    <section class="block">
+        <label class="lbl" for="q">قول أو اكتب رقم اللوحة أو اسم السواق أو الكود</label>
+        <div class="searchrow"><input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="مثال: 6613 أو كرم"></div>
+        <div class="buttons">
+            <button id="mic" type="button" class="btn mic"><span id="miclabel">🎤 دوّر بالصوت</span></button>
+            <button id="clear" type="button" class="btn">مسح البحث</button>
+        </div>
+        <p id="micnote" class="note" hidden></p>
+    </section>
+    <div id="filters" class="chips"></div>
+    <div id="map" class="map" aria-label="خريطة العربيات"></div>
+    <p id="mapnote" class="note" hidden></p>
+    <p class="legend">
+        <span class="dot s-working"></span> شغل
+        <span class="dot s-garage"></span> في الجراج
+        <span class="dot s-silent"></span> صامتة
+        <span class="dot s-broken"></span> جهاز مقطوع (آخر موقع قديم)
+    </p>
+    <section class="block" id="hist">
+        <h2 class="grp">الحركة والتاريخ</h2>
+        <label class="lbl" for="hcar">العربية</label>
+        <select id="hcar" class="field"></select>
+        <div class="dates">
+            <div><label class="lbl" for="hfrom">من يوم</label><input id="hfrom" type="date" class="field"></div>
+            <div><label class="lbl" for="hto">لحد يوم</label><input id="hto" type="date" class="field"></div>
+        </div>
+        <button id="hgo" type="button" class="btn big">وريني الحركة</button>
+        <div id="hout"></div>
+    </section>
+    <h2 class="grp" id="count"></h2>
+    <div id="list" class="rows"></div>
+    <footer class="closing" id="closing"></footer>
+</main>
+<script src="vendor/leaflet.js?v=1"></script>
+<script src="gate.js?v=1" data-main="map.js?v=6" data-history="1"></script>
+</body>
+</html>
