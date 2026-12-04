@@ -71,4 +71,7 @@
     }
     else if (saved) load(saved).then(start).catch(function () { try { localStorage.removeItem(KEY); } catch (e) { } showLock(''); });
     else showLock('');
+    window.addEventListener('hashchange', function () {
+        if ((location.hash || '').indexOf('k=') !== -1) location.reload();
+    });
 })();
