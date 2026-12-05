@@ -42,7 +42,7 @@
             l.style.cssText = 'position:fixed;inset:0;background:#f4f2ee;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl;font-family:-apple-system,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif';
             l.innerHTML = '<div style="background:#fff;border-radius:18px;padding:26px 20px;width:100%;max-width:420px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.12)">' +
                 '<div style="font-size:40px">🔒</div><h1 style="font-size:30px;margin:8px 0 6px">الصفحة مقفولة</h1>' +
-                '<p style="font-size:19px;color:#555;margin:0 0 16px">اكتب الكود السري مرة واحدة، والتليفون هيفتكره.</p>' +
+                '<p style="font-size:19px;color:#555;margin:0 0 16px">افتح الرابط الكامل اللي اتبعتلك، والصفحة هتفتح لوحدها والتليفون هيفتكرها. لو الرابط مش شغال، اكتب الكود هنا.</p>' +
                 '<input id="lockpass" type="text" dir="ltr" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="width:100%;font-size:26px;padding:12px;border:2px solid #cfcac0;border-radius:14px;text-align:center;letter-spacing:2px">' +
                 '<p id="lockmsg" style="font-size:18px;color:#b3261e;min-height:28px;margin:10px 0"></p>' +
                 '<button id="lockgo" type="button" style="width:100%;font-size:22px;padding:13px;border:0;border-radius:14px;background:#0f6b5c;color:#fff">افتح</button></div>';
