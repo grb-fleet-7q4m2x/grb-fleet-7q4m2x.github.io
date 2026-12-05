@@ -314,13 +314,25 @@
         renderCars();
     });
 
-    renderClosing();
-    renderFacts();
-    renderFilters();
-    renderCars();
-    renderLicences();
-    renderTrailers();
-    renderOil();
+    function renderAll() {
+        renderClosing();
+        renderFacts();
+        renderFilters();
+        renderCars();
+        renderLicences();
+        renderTrailers();
+        renderOil();
+    }
+    renderAll();
+    if (window.FleetGate && FleetGate.reload) {
+        setInterval(function () {
+            FleetGate.reload(function (F) {
+                if (!F || !F.cars) return;
+                D = F; cars = F.cars || []; trailers = F.trailers || [];
+                renderAll();
+            });
+        }, 3 * 60 * 1000);
+    }
 })();
 
 ;(function(){var b=document.getElementById('boot');if(b&&b.parentNode)b.parentNode.removeChild(b);})();
