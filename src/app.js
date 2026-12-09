@@ -223,8 +223,9 @@
     }
 
     function renderClosing() {
-        el.updated.textContent = 'تحديث ' + (D.updated || '');
-        el.closing.textContent = 'آخر قراءة جي بي إس ' + (D.updated || '') + '. ' + (D.lagNote || '') +
+        el.updated.textContent = 'تحديث ' + (D.updated || '') + (D.oilNote ? ' · زيت ' + D.oilNote : '');
+        el.closing.textContent = 'آخر قراءة جي بي إس ' + (D.updated || '') + '. ' +
+            (D.oilNote ? 'الزيت محسوب على ساعات 8/12 كاملة (تحديث ' + D.oilNote + '). ' : '') + (D.lagNote || '') +
             ' الرخص من كروت آخر مرة اتقرت (2 ديسمبر). الصفحة بتتحدث كل ساعتين من 8 الصبح لـ 6 المغرب من قراءة الجي بي إس.';
     }
 
